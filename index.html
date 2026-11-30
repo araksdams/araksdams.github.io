@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The design portfolio of Aks Dams.">
+  <meta name="theme-color" content="#f5f2ea">
+  <title>Aks Dams — Design Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2ea;
+      --ink: #1c211d;
+      --muted: #4b5148;
+      --line: #b7b9ac;
+      --accent: #cde59a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    .wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+    .masthead, footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .75rem 1.5rem;
+      padding-block: 1.25rem;
+    }
+    .masthead { border-bottom: 1px solid var(--line); }
+    .identity { font-weight: 750; }
+    a { color: inherit; text-underline-offset: .3em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: .35rem; }
+    .intro { padding-block: clamp(4rem, 12vw, 10rem) clamp(3rem, 7vw, 6rem); }
+    h1, h2 { font-family: Georgia, serif; font-weight: 400; }
+    h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 12vw, 10rem);
+      line-height: .96;
+      letter-spacing: -.075em;
+    }
+    .work {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1rem 2rem;
+      align-items: end;
+      background: var(--accent);
+      padding: clamp(1.5rem, 5vw, 4rem);
+      min-height: 15rem;
+    }
+    h2 { margin: 0; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; letter-spacing: -.045em; }
+    .work p { margin: 0; justify-self: end; color: var(--muted); }
+    footer { margin-top: clamp(2rem, 5vw, 5rem); border-top: 1px solid var(--line); color: var(--muted); }
+    @media (max-width: 38rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .work { grid-template-columns: 1fr; align-content: end; }
+      .work p { justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead wrap">
+    <span class="identity">Aks Dams</span>
+    <a href="#work">Work</a>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Design<br>portfolio.</h1>
+    </div>
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading">Selected work</h2>
+      <p>Case studies coming soon.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Aks Dams</span>
+  </footer>
+</body>
+</html>

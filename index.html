@@ -14,6 +14,7 @@
       --muted: #4b5148;
       --line: #b7b9ac;
       --accent: #cde59a;
+      --pencil: #925139;
     }
     * { box-sizing: border-box; }
     body {
@@ -43,6 +44,47 @@
       line-height: .96;
       letter-spacing: -.075em;
     }
+    .signature {
+      position: relative;
+      display: inline-block;
+    }
+    .signature::after {
+      position: absolute;
+      inset: auto .04em -.12em 0;
+      height: .14em;
+      border-top: max(2px, .032em) solid var(--pencil);
+      border-radius: 58% 47% 0 0;
+      transform: rotate(-2.5deg);
+      transform-origin: left center;
+      pointer-events: none;
+      content: "";
+    }
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+    }
+    .work-link::after {
+      width: .56rem;
+      height: .42rem;
+      border: 1.5px solid var(--pencil);
+      border-radius: 60% 48% 58% 42%;
+      transform: rotate(-24deg);
+      content: "";
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .signature::after {
+        animation: draw-signature 700ms cubic-bezier(.22, 1, .36, 1) 100ms both;
+      }
+      @keyframes draw-signature {
+        from { transform: rotate(-2.5deg) scaleX(0); }
+        to { transform: rotate(-2.5deg) scaleX(1); }
+      }
+      .work-link::after { transition: transform 230ms ease; }
+      .work-link:is(:hover, :focus-visible)::after {
+        transform: translateY(-2px) rotate(12deg);
+      }
+    }
     .work {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -65,11 +107,11 @@
 <body>
   <header class="masthead wrap">
     <span class="identity">Araks Adamian</span>
-    <a href="#work">Work</a>
+    <a class="work-link" href="#work">Case studies</a>
   </header>
   <main class="wrap">
     <div class="intro">
-      <h1>Design<br>portfolio.</h1>
+      <h1>Design<br><span class="signature">portfolio.</span></h1>
     </div>
     <section class="work" id="work" aria-labelledby="work-heading">
       <h2 id="work-heading">Selected work</h2>
